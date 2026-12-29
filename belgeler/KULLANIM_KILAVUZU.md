@@ -17,7 +17,7 @@
 
 ### Hazır dosyayla (kolay yol)
 
-1. Deponun **Releases** sayfasından dosyaları indirin:
+1. Deponun **Releases** sayfasından dosyaları indirin. Orada sürüm yoksa **Actions** sekmesinde en üstteki yeşil derlemeyi açıp en alttaki **yazilim** paketini indirin:
    - merkez: `merkez-ilk-kurulum.bin`
    - pilli sensör: `sensor-ilk-kurulum.bin`
    - kablosuz ısıtıcı modülü: `isitici-modulu-ilk-kurulum.bin`
