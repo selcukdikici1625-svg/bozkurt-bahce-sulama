@@ -15,7 +15,7 @@ jobs:
       - name: Birim testleri
         run: make -C test && cd test && ./test_c
       - name: Ortak ve üretilen dosyalar güncel mi
-        run: cmp BozkurtMerkez/kripto.h BozkurtDugum/kripto.h && python3 araclar/gom.py && git diff --exit-code BozkurtMerkez/web_arayuz.h
+        run: cmp BozkurtMerkez/kripto.h BozkurtDugum/kripto.h && python3 araclar/gom.py --denet
       - name: Tarayıcı testi
         run: pip install -q playwright && playwright install --with-deps chromium >/dev/null && cd test && CIKTI=$RUNNER_TEMP/ekran python3 e2e.py
   derle:

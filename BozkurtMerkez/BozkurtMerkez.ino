@@ -7,6 +7,7 @@
 #include <LittleFS.h>
 #include <Update.h>
 #include <Wire.h>
+#include <dhcpserver/dhcpserver.h>
 #include <esp_mac.h>
 #include <esp_netif.h>
 #include <esp_random.h>
