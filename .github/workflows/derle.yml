@@ -45,4 +45,6 @@ jobs:
         with: {name: yazilim, path: cikti}
       - if: startsWith(github.ref, 'refs/tags/v')
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "$GITHUB_REF_NAME" cikti/* --title "Bozkurt Bahçe Sulama ${GITHUB_REF_NAME#v}" --notes-file belgeler/SURUM_NOTLARI.md
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Bozkurt Bahçe Sulama ${GITHUB_REF_NAME#v}" --notes-file belgeler/SURUM_NOTLARI.md
+          gh release upload "$GITHUB_REF_NAME" cikti/* --clobber
