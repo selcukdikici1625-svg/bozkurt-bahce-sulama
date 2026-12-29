@@ -22,6 +22,8 @@ ESP32 tabanlı, tabletten yönetilen bahçe ve sera otomasyonu. Merkez kendi WiF
 3. Tabletten `BOZKURT BAHÇE SULAMA` ağına bağlanın (şifre `123456789`) ve `http://10.0.0.10` adresini açın.
 4. Seri anahtarını girin, ardından `admin` / `12345678` ile oturum açın ve iki şifreyi de değiştirin.
 
+Resimli anlatım: **[Kurulum, cihaz tanıtma ve alarm kılavuzu (PDF)](belgeler/Bozkurt-Kurulum-ve-Alarm-Kilavuzu.pdf)**
+
 Ayrıntılar: **[Kullanım kılavuzu](belgeler/KULLANIM_KILAVUZU.md)**
 
 ## Klasörler
