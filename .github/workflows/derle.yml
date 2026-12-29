@@ -1,0 +1,48 @@
+name: Derle ve sına
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  sina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 -b v7.4.2 https://github.com/bblanchon/ArduinoJson test/ArduinoJson
+      - name: Birim testleri
+        run: make -C test && cd test && ./test_c
+      - name: Ortak ve üretilen dosyalar güncel mi
+        run: cmp BozkurtMerkez/kripto.h BozkurtDugum/kripto.h && python3 araclar/gom.py && git diff --exit-code BozkurtMerkez/web_arayuz.h
+      - name: Tarayıcı testi
+        run: pip install -q playwright && playwright install --with-deps chromium >/dev/null && cd test && CIKTI=$RUNNER_TEMP/ekran python3 e2e.py
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli config init --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.5
+          arduino-cli lib install ArduinoJson@7.4.2 OneWire@2.3.8
+      - name: Merkez
+        run: arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=min_spiffs --warnings default --output-dir derleme/merkez BozkurtMerkez
+      - name: Pilli sensör
+        run: arduino-cli compile -b esp32:esp32:esp32c3:CDCOnBoot=cdc --warnings default --output-dir derleme/sensor BozkurtDugum
+      - name: Isıtıcı modülü
+        run: arduino-cli compile -b esp32:esp32:esp32c3:CDCOnBoot=cdc --warnings default --build-property "compiler.cpp.extra_flags=-DDUGUM_ISITICI=1" --output-dir derleme/isitici BozkurtDugum
+      - name: Dosyaları topla
+        run: |
+          mkdir cikti
+          cp derleme/merkez/BozkurtMerkez.ino.bin cikti/merkez-guncelleme.bin
+          cp derleme/merkez/BozkurtMerkez.ino.merged.bin cikti/merkez-ilk-kurulum.bin
+          cp derleme/sensor/BozkurtDugum.ino.merged.bin cikti/sensor-ilk-kurulum.bin
+          cp derleme/isitici/BozkurtDugum.ino.merged.bin cikti/isitici-modulu-ilk-kurulum.bin
+      - uses: actions/upload-artifact@v4
+        with: {name: yazilim, path: cikti}
+      - if: startsWith(github.ref, 'refs/tags/v')
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "$GITHUB_REF_NAME" cikti/* --title "Bozkurt Bahçe Sulama ${GITHUB_REF_NAME#v}" --notes-file belgeler/SURUM_NOTLARI.md

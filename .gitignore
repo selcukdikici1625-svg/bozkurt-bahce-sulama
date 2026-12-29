@@ -1,0 +1,5 @@
+test/sim
+test/test_c
+derleme/
+build/
+__pycache__/
