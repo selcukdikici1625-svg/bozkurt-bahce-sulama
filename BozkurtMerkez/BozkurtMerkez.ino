@@ -90,7 +90,7 @@ static void apUygula() {
   if (imza == apImza) return;
   apImza = imza; if (dnsAcik) { dns.stop(); dnsAcik = false; }
   WiFi.softAP(sistem.apSsid().c_str(), sistem.apSifre().c_str(), 6, 0, 10);
-  bool ok = apAgKur(ip, paylas);
+  bool ok = false; for (int i = 0; i < 5 && !ok; i++) { delay(100); ok = apAgKur(ip, paylas); }   // ağ açılış olayı DHCP'yi araya girip başlatabilir
   if (paylas) WiFi.AP.enableNAPT(true); else { dns.setErrorReplyCode(DNSReplyCode::NoError); dnsAcik = dns.start(53, "*", ip); }
   sistem.dd.apIp = ip.toString().c_str();
   Serial.printf("AP: %s  IP: %s  %s\n", sistem.apSsid().c_str(), sistem.dd.apIp.c_str(), ok ? "tamam" : "AG HATASI");

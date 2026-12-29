@@ -31,7 +31,7 @@
 1. *Tercihler > Ek devre kartı yöneticisi adresleri*: `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 2. Kart yöneticisinden **esp32 (Espressif) 3.3.5** sürümünü, kütüphane yöneticisinden **ArduinoJson** ve **OneWire** kütüphanelerini kurun.
 3. Merkez için `BozkurtMerkez/BozkurtMerkez.ino` dosyasını açın. Kart: *ESP32 Dev Module*, Partition Scheme: *Minimal SPIFFS (1.9MB APP with OTA)*.
-4. Sensör için `BozkurtDugum/BozkurtDugum.ino` dosyasını açın. Kart: *ESP32C3 Dev Module*. Isıtıcı modülü yapıyorsanız önce `ayar_donanim.h` içinde `DUGUM_ISITICI` değerini `1` yapın.
+4. Sensör için `BozkurtDugum/BozkurtDugum.ino` dosyasını açın. Kart: *ESP32C3 Dev Module*, USB CDC On Boot: *Enabled*. Isıtıcı modülü yapıyorsanız önce `ayar_donanim.h` içinde `DUGUM_ISITICI` değerini `1` yapın.
 
 ## 2. İlk açılış
 

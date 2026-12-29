@@ -59,7 +59,7 @@ Ortak parçalar:
 - 9 V'tan 3,3 V'a, bekleme akımı 20 µA altında olan bir çevirici (TPS62172 veya eşdeğeri), kartın **3V3** ucuna. MP2307 gibi genel amaçlı küçük çeviriciler boşta birkaç mA çeker ve pili günler içinde bitirir.
 - 3V3 ile GND arasına 470 µF kondansatör.
 - Pil ölçümü: 9 V'tan 1 MΩ ile GPIO0'a, GPIO0'dan 300 kΩ ve 100 nF ile GND'ye.
-- RS485 prob beslemesi: GPIO10 yüksek olunca 9 V'u açan P-kanal MOSFET (AO3401) ve NPN sürücü.
+- RS485 prob beslemesi: GPIO10 yüksek olunca 9 V'u açan P-kanal MOSFET (AO3401) ve NPN sürücü. NPN'in bazı ile GND arasına 100 kΩ koyun, uykuda besleme kapalı kalsın.
 
 RS485 probunuz 0 numaralı yazaçta nem, 1 numaralıda sıcaklık vermelidir (değer x10). Yaygın problar böyledir; farklıysa `BozkurtDugum.ino` içindeki `rs485Oku` düzenlenir.
 

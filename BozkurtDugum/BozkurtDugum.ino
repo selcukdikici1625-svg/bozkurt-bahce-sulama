@@ -12,6 +12,10 @@
 #include "ayar_donanim.h"
 #include "kripto.h"
 
+#if !ARDUINO_USB_CDC_ON_BOOT
+#error "Araçlar > USB CDC On Boot seçeneğini Enabled yapın. Yoksa Serial, RS485 probun GPIO20/21 bacaklarını kullanır."
+#endif
+
 #define DUGUM_SURUM "1.0.0"
 static const char* FABRIKA_SSID = "BOZKURT BAHÇE SULAMA";
 static const char* FABRIKA_SIFRE = "123456789";
@@ -195,7 +199,7 @@ void setup() {
 #else
   pinMode(PIN_GUC9, OUTPUT); digitalWrite(PIN_GUC9, LOW);
 #endif
-  Serial.begin(115200); pinMode(PIN_LED, OUTPUT); led(false); ayarOku();
+  Serial.begin(115200); Serial.setTxTimeoutMs(0); pinMode(PIN_LED, OUTPUT); led(false); ayarOku();
   uint64_t m = ESP.getEfuseMac(); char t[13]; for (int i = 0; i < 6; i++) snprintf(t + i * 2, 3, "%02X", (unsigned)(m >> (8 * i) & 0xFF)); mac = t;
   if (esp_sleep_get_wakeup_cause() != ESP_SLEEP_WAKEUP_TIMER) { model = M_YOK; hata = 0; kanal = 0; sonKimlik = 0; acilisDugmesi(); }
 #if !DUGUM_ISITICI
