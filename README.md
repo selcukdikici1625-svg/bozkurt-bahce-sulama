@@ -50,4 +50,4 @@ Simülatör merkezin gerçek çekirdeğini 18 sanal cihazla çalıştırır.
 
 Selçuk Dikici, *A Fail-Safe, Internet-Independent Irrigation and Greenhouse Controller Based on ESP32*, 30 Aralık 2026: [PDF, İngilizce](belgeler/preprint-irrigation-controller.pdf) · DOI: [10.5281/zenodo.25772465](https://doi.org/10.5281/zenodo.25772465)
 
-Hakem değerlendirmesinden geçmemiştir. Claude (Anthropic) desteğiyle hazırlanmıştır.
+Hakem değerlendirmesinden geçmemiştir.
